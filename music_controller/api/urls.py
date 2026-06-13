@@ -1,19 +1,13 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter 
-from api.views import apihome, RoomView, RoomViewSet, RoomListCreate
-
-# Creating a router and register viewsets with it.
-router = DefaultRouter()
-router.register(r'rooms', RoomViewSet, basename='room')
-
+from django.urls import path
+from api.views import apihome, RoomListCreateView, RoomRetrieveUpdateDestory
 
 app_name = "api"
 urlpatterns = [
-    # Using "generics"
     path("", apihome, name="api-home"),
-    path("listroom/", RoomView.as_view(), name="list-room"),
-    path("createroom/", RoomListCreate.as_view(), name="create-room"),
 
-    # Using viewsets
-    path("", include(router.urls)),
+    # Matches: /api/rooms/
+    path("rooms/", RoomListCreateView.as_view(), name="room-list-create"),
+    
+    # Matches: /api/rooms/1/, /api/rooms/2/, ..etc
+    path("rooms/<int:pk>/", RoomRetrieveUpdateDestory.as_view(), name="room-details"),
 ]
